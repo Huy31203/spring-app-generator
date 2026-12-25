@@ -29,6 +29,8 @@ A JHipster blueprint was dropped: more machinery to maintain than one script.
 - **Main rule:** the data model changes in the JDL file followed by a regenerate,
   never by hand-editing generated fields.
 - **Skills:** add an entity, change the database, add a custom endpoint, refactor.
+- **Planning (added after approval, on request):** new apps plan with
+  `mattpocock-skills` by default instead of superpowers.
 - **Safeguards:** edited Java files are formatted by a hook; agents cannot read `.env`.
 - **CI:** a workflow in each new app, and one here that generates an app and tests it.
 - **Credit:** GoldenOwlAsia/java-template's MIT notice ships with the adapted files.

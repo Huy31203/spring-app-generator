@@ -19,6 +19,8 @@ argument to put it somewhere else.
   sample entity with its API and tests.
 - **For AI agents:** `AGENTS.md` and `CLAUDE.md` as entry points, with rules and skills
   in `.agents/`. Claude Code, Cursor and Codex read the same text.
+- **Planning:** agents plan with [mattpocock-skills](https://github.com/mattpocock/skills)
+  by default, not superpowers. The rule is `.agents/rules/planning.mdc`.
 - **Safeguards:** Claude Code formats each Java file it edits and is blocked from
   opening `.env` files. `.yo-resolve` protects your own changes when you regenerate.
 - **CI:** a GitHub Actions workflow that checks formatting and runs every test.
@@ -33,6 +35,15 @@ argument to put it somewhere else.
 To log in, open `http://localhost:8080/oauth2/authorization/oidc` and use `user` / `user`
 or `admin` / `admin`. There is no frontend, so you land on a `403` page at `/`. You are
 logged in all the same: open `/api/account` or `/api/examples`.
+
+To set up planning in Claude Code, install the plugin, then run
+`/setup-matt-pocock-skills` once in the app:
+
+```bash
+claude plugin install mattpocock-skills@claude-plugins-official --scope project
+```
+
+Start a feature with `/grill-with-docs`, then `/to-spec`, `/to-tickets` and `/implement`.
 
 To change the data model, edit `app.jdl` and regenerate, or ask your agent to add an
 entity. The `add-entity` skill has the steps.

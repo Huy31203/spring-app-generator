@@ -58,11 +58,28 @@ printf '#   Title\n' > "$scratch/a.md"
 check "hook ignores other files" hook "$scratch/a.md"
 check "hook left the other file alone" grep -q '^#   Title$' "$scratch/a.md"
 
+# Skills from elsewhere, such as `npx skills add`, must survive a sync.
+mkdir -p .claude/skills/foreign .claude/skills/stale
+echo 'my own skill' > .claude/skills/foreign/SKILL.md
+# shellcheck disable=SC2016 # the backticks are Markdown
+printf 'Read `.agents/skills/stale/SKILL.md` completely and follow it.\n' > .claude/skills/stale/SKILL.md
+check "a leftover pointer is noticed" exits 1 .agents/sync-pointers.sh --check
+check "pointers sync" .agents/sync-pointers.sh
+check "sync keeps skills it did not write" test -f .claude/skills/foreign/SKILL.md
+check "sync removes leftover pointers" test ! -e .claude/skills/stale
+check "other skills do not count as out of date" .agents/sync-pointers.sh --check
+rm -r .claude/skills/foreign
+
 check ".env is ignored by git" git check-ignore -q .env
 check ".env.example is not ignored" exits 1 git check-ignore -q .env.example
 check "Claude may not read .env" node -e '
   const deny = JSON.parse(require("fs").readFileSync(".claude/settings.json")).permissions.deny;
   process.exit(deny.includes("Read(./.env)") && deny.includes("Read(./.env.*)") ? 0 : 1)'
+
+check "mattpocock-skills is enabled" node -e '
+  const on = JSON.parse(require("fs").readFileSync(".claude/settings.json")).enabledPlugins;
+  process.exit(on["mattpocock-skills@claude-plugins-official"] === true ? 0 : 1)'
+check "the planning rule is always loaded" grep -q '^@.agents/rules/planning.mdc$' CLAUDE.md
 
 if [ "$failures" -ne 0 ]; then
   echo "$failures failed."

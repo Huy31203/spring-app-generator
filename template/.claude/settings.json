@@ -4,6 +4,9 @@
     "allow": ["Bash(./mvnw *)", "Bash(npm run prettier:*)"],
     "deny": ["Read(./.env)", "Read(./.env.*)", "Bash(cat .env*)", "Bash(cat ./.env*)"]
   },
+  "enabledPlugins": {
+    "mattpocock-skills@claude-plugins-official": true
+  },
   "hooks": {
     "PostToolUse": [
       {

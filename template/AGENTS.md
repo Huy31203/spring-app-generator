@@ -18,6 +18,10 @@ field, **edit `app.jdl` and regenerate**; do not hand-edit entities, DTOs or
 existing Liquibase changelogs. Regenerating overwrites hand edits to any file
 not listed in `.yo-resolve`. Your own logic goes in your own classes.
 
+## Planning
+
+Plan with **mattpocock-skills**, not superpowers: see `.agents/rules/planning.mdc`.
+
 ## Map
 
 ```text
@@ -49,6 +53,7 @@ npx jhipster jdl app.jdl --force --skip-git      # regenerate; read the add-enti
 | Working on | Open |
 |---|---|
 | Anything | `.agents/rules/project.mdc`, `.agents/rules/architecture.mdc`, `.agents/rules/regeneration.mdc` |
+| Planning a feature or a larger change | `.agents/rules/planning.mdc` |
 | Java code | `.agents/rules/java-spring.mdc`, `.agents/rules/logging.mdc` |
 | Controllers | `.agents/rules/api-controllers.mdc` |
 | Errors | `.agents/rules/exceptions.mdc` |

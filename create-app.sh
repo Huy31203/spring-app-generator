@@ -132,5 +132,9 @@ Next:
   ./mvnw          # needs Java 21 and Docker; API on http://localhost:8080
   ./mvnw verify   # runs all tests
 
+For planning with Claude Code, once per computer and app:
+  claude plugin install mattpocock-skills@claude-plugins-official --scope project
+Then run /setup-matt-pocock-skills in Claude Code.
+
 Data model: app.jdl. Rules for AI agents: AGENTS.md.
 EOF

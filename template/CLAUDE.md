@@ -2,6 +2,7 @@
 
 @AGENTS.md
 @.agents/rules/project.mdc
+@.agents/rules/planning.mdc
 @.agents/rules/architecture.mdc
 @.agents/rules/regeneration.mdc
 

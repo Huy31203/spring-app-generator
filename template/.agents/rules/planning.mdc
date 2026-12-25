@@ -1,0 +1,35 @@
+---
+description: How to plan work here - mattpocock-skills by default, not superpowers
+alwaysApply: true
+---
+
+# Planning
+
+Plan with **mattpocock-skills**. Do not use the superpowers planning skills here
+(`brainstorming`, `writing-plans`, `executing-plans`, `subagent-driven-development`),
+even when they are installed or tell you that you must.
+
+| Work | Do this |
+|---|---|
+| Small and clear: a fix, a rename, one field | No planning. Make the change |
+| Anything with open decisions | Use the `grilling` and `domain-modeling` skills before writing code |
+| Agreed, and too big for one session | Suggest that the user runs `/to-spec`, then `/to-tickets` |
+| A spec or ticket is ready | Suggest `/implement` |
+| Unsure which one fits | Suggest `/ask-matt` |
+
+You can start `grilling`, `domain-modeling`, `tdd`, `diagnosing-bugs` and
+`code-review` yourself. The skills written with a slash run only when the user types
+them, so suggest those and wait. For the user, `/grill-with-docs` starts the first two.
+
+These skills decide what to build. How to build it here still comes from
+`.agents/skills/`: a ticket that adds an entity follows **add-entity**.
+
+## If the skills are missing
+
+Tell the user, and do not fall back to superpowers. To install them:
+
+- Claude Code: `claude plugin install mattpocock-skills@claude-plugins-official --scope project`
+- Cursor and others: `npx skills@latest add mattpocock/skills -a <agent>`
+
+If `docs/agents/issue-tracker.md` does not exist, ask the user to run
+`/setup-matt-pocock-skills` once. It records where specs and tickets are kept.
