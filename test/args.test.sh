@@ -47,4 +47,8 @@ chmod +x "$work/bin/npx"
 PATH="$work/bin:$PATH" expect 1 "JHipster fails" my-app com.huy.myapp "$work/out"
 grep -q "generator blew up" "$work/log" || { echo "FAIL JHipster's error was not shown"; failures=$((failures + 1)); }
 
-[ "$failures" -eq 0 ] && echo "All passed." || { echo "$failures failed."; exit 1; }
+if [ "$failures" -ne 0 ]; then
+  echo "$failures failed."
+  exit 1
+fi
+echo "All passed."

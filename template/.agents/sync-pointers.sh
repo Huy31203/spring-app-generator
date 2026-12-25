@@ -13,6 +13,7 @@ fi
 # Prints the file's frontmatter, then a line pointing at the full text.
 pointer() {
   awk '{ print } /^---$/ && ++n == 2 { exit }' "$1"
+  # shellcheck disable=SC2016 # the backticks are Markdown
   printf '\nRead `%s` completely and follow it.\n' "$1"
 }
 

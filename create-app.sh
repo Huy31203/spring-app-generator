@@ -129,7 +129,7 @@ cat <<EOF
 
 Next:
   cd "$target"
-  ./mvnw          # needs Java 21 and Docker; opens on http://localhost:8080
+  ./mvnw          # needs Java 21 and Docker; API on http://localhost:8080
   ./mvnw verify   # runs all tests
 
 Data model: app.jdl. Rules for AI agents: AGENTS.md.

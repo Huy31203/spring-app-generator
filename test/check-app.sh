@@ -25,11 +25,10 @@ check "JHipster is installed for regenerating" test -x node_modules/.bin/jhipste
 check "pre-commit hook is active" test "$(git config core.hooksPath)" = .husky/_
 
 # Every file the docs send an agent to.
-docs=$(git ls-files AGENTS.md CLAUDE.md .agents)
-for path in $(grep -ohE '\.agents/(rules/[a-z-]+\.mdc|skills/[a-z-]+/SKILL\.md)|src/main/docker/[a-z-]+\.yml' $docs | sort -u); do
+while read -r path; do
   check "docs: $path exists" test -f "$path"
-done
-while read -r pattern action; do
+done < <(git grep -ohE '\.agents/(rules/[a-z-]+\.mdc|skills/[a-z-]+/SKILL\.md)|src/main/docker/[a-z-]+\.yml' -- AGENTS.md CLAUDE.md .agents | sort -u)
+while read -r pattern _; do
   case "$pattern" in '#'* | '') continue ;; esac
   # shellcheck disable=SC2086 # the pattern is a glob
   check ".yo-resolve: $pattern exists" ls $pattern
@@ -65,4 +64,8 @@ check "Claude may not read .env" node -e '
   const deny = JSON.parse(require("fs").readFileSync(".claude/settings.json")).permissions.deny;
   process.exit(deny.includes("Read(./.env)") && deny.includes("Read(./.env.*)") ? 0 : 1)'
 
-[ "$failures" -eq 0 ] && echo "All passed." || { echo "$failures failed."; exit 1; }
+if [ "$failures" -ne 0 ]; then
+  echo "$failures failed."
+  exit 1
+fi
+echo "All passed."
