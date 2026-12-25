@@ -1,0 +1,25 @@
+---
+description: Error handling and problem responses
+globs: **/web/rest/**/*.java, **/service/**/*.java
+alwaysApply: false
+---
+
+# Errors
+
+`ExceptionTranslator` turns every exception into a problem response (RFC 7807
+`application/problem+json`). Do not add another `@ControllerAdvice`, and do not
+build error bodies in controllers.
+
+| Situation | Do this | Status |
+|---|---|---|
+| Bad input in a controller | `throw new BadRequestAlertException(message, entityName, errorKey)` | 400 |
+| `@Valid` failure | Nothing; field errors are added for you | 400 |
+| Not found | `ResponseUtil.wrapOrNotFound(optional)`, or `ResponseStatusException(NOT_FOUND)` | 404 |
+| Not allowed | `AccessDeniedException` | 403 |
+| Concurrent update | Let Spring's `ConcurrencyFailureException` through | 409 |
+| Business rule broken in a service | Your own exception in `service` with `@ResponseStatus` | your choice |
+
+Services must not use `BadRequestAlertException`: it lives in `web`, and the
+architecture test rejects that dependency.
+
+In production, details of unexpected errors are hidden. Do not work around that.

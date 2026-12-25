@@ -1,0 +1,27 @@
+---
+description: Java and Spring coding conventions
+globs: **/*.java
+alwaysApply: false
+---
+
+# Java and Spring
+
+- Follow the generated style: no Lombok, constructor injection, `final` fields.
+- Services: a concrete `@Service` class with `@Transactional`; reads use
+  `@Transactional(readOnly = true)`. No interface plus `Impl` pair.
+- Controllers take and return DTOs, never entities.
+- Naming: `Order` (entity), `OrderDTO`, `OrderMapper`, `OrderRepository`,
+  `OrderService`, `OrderResource`.
+- Use `record` for request and response types you write yourself.
+- Validate request bodies with Bean Validation annotations and `@Valid`.
+- Time: `Instant` for moments, `LocalDate` for dates.
+
+## MapStruct
+
+- Mappers extend `EntityMapper<DTO, Entity>`, which supplies `toDto`, `toEntity`
+  and `partialUpdate`. Do not map by hand in controllers.
+
+## Formatting
+
+Prettier with its Java plugin, 140 columns. `npm run prettier:format` formats all;
+the pre-commit hook and the Claude hook format what you touched. Do not format by hand.

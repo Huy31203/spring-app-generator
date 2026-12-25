@@ -1,0 +1,25 @@
+---
+description: Test conventions and commands
+globs: **/src/test/java/**/*.java
+alwaysApply: false
+---
+
+# Tests
+
+| Kind | Name | Runs in | Uses |
+|---|---|---|---|
+| Unit | `*Test` | `./mvnw test` | JUnit, Mockito, AssertJ; no Spring, no Docker |
+| Integration | `*IT` | `./mvnw verify` | `@IntegrationTest`, real Postgres and Redis through Testcontainers |
+
+- Test business logic with unit tests; test endpoints, queries and security with an `*IT`.
+- An endpoint test copies `ExampleResourceIT`: `@IntegrationTest`,
+  `@AutoConfigureMockMvc`, `@WithMockUser`. Keycloak is not needed.
+- Do not swap Postgres for H2.
+- Generated tests are overwritten on regenerate. Put yours in separate classes.
+- Cover the refusals too: anonymous (`401`), wrong role (`403`), someone else's row (`404`).
+
+One integration test:
+
+```bash
+./mvnw -Dit.test=ExampleResourceIT -Dtest=NoUnitTests -Dsurefire.failIfNoSpecifiedTests=false verify
+```

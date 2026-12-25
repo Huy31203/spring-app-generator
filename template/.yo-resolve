@@ -1,0 +1,13 @@
+# Files JHipster must leave alone when it regenerates (`<pattern> skip`).
+# Without a line here, regenerating overwrites hand edits without asking.
+# Add a file as soon as you customise it. When upgrading JHipster, comment
+# these lines out for one run and merge the changes with git.
+.gitignore skip
+.yo-resolve skip
+README.md skip
+package.json skip
+pom.xml skip
+src/main/resources/config/application*.yml skip
+src/main/java/__PACKAGE_PATH__/config/ApplicationProperties.java skip
+src/main/java/__PACKAGE_PATH__/config/SecurityConfiguration.java skip
+src/main/java/__PACKAGE_PATH__/security/AuthoritiesConstants.java skip

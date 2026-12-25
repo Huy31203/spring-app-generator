@@ -1,0 +1,25 @@
+---
+description: REST controller conventions
+globs: **/web/rest/**/*.java
+alwaysApply: false
+---
+
+# Controllers
+
+- `@RestController` with `@RequestMapping("/api/<plural-kebab-case>")`.
+- Thin: check input, call a service, build the response.
+- Admin-only endpoints go under `/api/admin/`, which `SecurityConfiguration`
+  already restricts to `ROLE_ADMIN`.
+
+| Action | Response |
+|---|---|
+| Create | `201` with `Location` header and the DTO |
+| Update | `200` with the DTO |
+| Get one | `ResponseUtil.wrapOrNotFound(optional)`: `200` or `404` |
+| List | `200` with a JSON array; paging in the `X-Total-Count` and `Link` headers |
+| Delete | `204` |
+
+- Lists that can grow take a `Pageable` and use
+  `PaginationUtil.generatePaginationHttpHeaders`, as `ExampleResource` does.
+- No response envelope.
+- API docs come from springdoc under the `api-docs` profile; keep the Javadoc accurate.

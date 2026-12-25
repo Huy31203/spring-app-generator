@@ -1,0 +1,30 @@
+/**
+ * Data model of __APP_NAME__. This file is the source of truth for entities:
+ * edit it, then regenerate. See .agents/skills/add-entity/SKILL.md.
+ */
+application {
+  config {
+    baseName __BASE_NAME__
+    packageName __PACKAGE__
+    applicationType monolith
+    authenticationType oauth2
+    buildTool maven
+    prodDatabaseType postgresql
+    devDatabaseType postgresql
+    cacheProvider redis
+    clientFramework no
+    skipClient true
+    testFrameworks []
+    enableTranslation false
+    incrementalChangelog true
+  }
+  entities *
+  dto * with mapstruct
+  service * with serviceClass
+  pagination * with pagination
+}
+
+/** Sample entity. Remove it once the app has a real one. */
+entity Example {
+  title String required maxlength(200)
+}
