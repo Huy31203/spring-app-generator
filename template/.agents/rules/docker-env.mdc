@@ -1,0 +1,26 @@
+---
+description: Local services, configuration and secrets
+globs: **/src/main/docker/**, **/application*.yml
+alwaysApply: false
+---
+
+# Local services and configuration
+
+`./mvnw` starts Postgres, Redis and Keycloak from `src/main/docker/services.yml`.
+By hand: `docker compose -f src/main/docker/services.yml up -d --wait`.
+
+| Service | Address |
+|---|---|
+| App | `localhost:8080` |
+| Postgres | `localhost:5432` |
+| Redis | `localhost:6379` |
+| Keycloak | `localhost:9080`, sample logins `user`/`user` and `admin`/`admin` |
+
+## Configuration
+
+- `application.yml` is shared; `-dev` and `-prod` override it.
+- `application-secret-samples.yml` holds sample secrets for local use only.
+- Production secrets come from environment variables, for example
+  `SPRING_DATASOURCE_PASSWORD`. Never write one into a yml file.
+- `.env` is ignored by git. Do not read it or print its values.
+- The passwords in `src/main/docker` are for local use only.

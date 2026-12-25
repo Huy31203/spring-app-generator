@@ -1,0 +1,30 @@
+---
+description: Package layers and where new code goes
+alwaysApply: true
+---
+
+# Architecture
+
+One application, packaged by layer. `TechnicalStructureTest` (ArchUnit) fails the
+build when a layer is accessed from the wrong place.
+
+| Layer | Holds | May be used by |
+|---|---|---|
+| `web.rest` | Controllers (`*Resource`), HTTP only | `config` |
+| `service` | Business logic, transactions, DTOs, mappers | `web`, `config` |
+| `security` | Current user, roles, token handling | `web`, `service`, `config` |
+| `repository` | Spring Data interfaces | `service`, `security`, `web`, `config` |
+| `domain` | JPA entities | every layer |
+| `config` | Spring configuration | nobody, except `Constants` and `ApplicationProperties` |
+
+## Where new code goes
+
+- Business logic: a new class in `service`, such as `OrderCheckoutService`. Do not
+  grow the generated `OrderService`.
+- Endpoint beyond CRUD: a new class in `web.rest`, such as `OrderCheckoutResource`.
+- Scheduled job or event listener: `service`.
+- Client for an outside system: a subpackage of `service`.
+- Own settings: `ApplicationProperties`, under `application:` in the yml files.
+
+The generated CRUD controllers read repositories for existence checks. In your
+own controllers, call services only.

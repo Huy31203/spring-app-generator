@@ -1,0 +1,30 @@
+---
+description: Authentication, roles and data access
+globs: **/security/**/*.java, **/SecurityConfiguration.java, **/web/rest/**/*.java, **/service/**/*.java
+alwaysApply: false
+---
+
+# Security
+
+Keycloak (any OIDC provider) owns users, passwords and login. This app stores no
+passwords and issues no tokens. Browsers use the login session, protected against
+CSRF; API clients send a bearer token.
+
+- Everything under `/api/` needs a login, `/api/admin/` needs `ROLE_ADMIN`.
+- Roles are in `AuthoritiesConstants` and arrive in the token's `roles` or `groups` claim.
+  A new role must be added in the identity provider too.
+- Restrict a method with
+  `@PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")`.
+- Current user: `SecurityUtils.getCurrentUserLogin()`.
+
+## Generated CRUD is open to every logged-in user
+
+It does not check who owns a row. Before an entity holding user or team data goes
+live, restrict its endpoints: filter by owner in the query, and return `404` for
+rows the user may not see. Never trust an owner id sent by the client. Add a test
+in which a second user asks for the first user's row.
+
+## Do not
+
+- Disable CSRF or widen CORS to make a call work.
+- Use the `secret-samples` profile, or the sample realm in `src/main/docker`, in production.

@@ -1,0 +1,23 @@
+---
+description: Entities, repositories and Liquibase
+globs: **/domain/**/*.java, **/repository/**/*.java, **/config/liquibase/**, app.jdl
+alwaysApply: false
+---
+
+# Data
+
+- Entities and their tables come from `app.jdl`. Use the **add-entity** skill.
+- What the JDL cannot express (index, partial unique constraint, data fix) is a
+  hand-written changelog. Use the **change-database** skill.
+- Hibernate never changes the schema (`ddl-auto: none`); Liquibase does, at startup.
+- Never edit a committed changelog: databases that already ran it refuse to start.
+  `incrementalChangelog` is on, so regenerating adds new files for changed entities.
+
+## Queries
+
+- Relationships are lazy, and `open-in-view` is off. Load what the DTO needs inside
+  the service, with `@EntityGraph` or a `join fetch` query. Watch for N+1.
+- Lists that can grow must be paged.
+- Entities use the Hibernate second-level cache in Redis. Bulk updates through SQL
+  or JPQL need care: cached copies may be stale.
+- Need created/modified columns? Extend `AbstractAuditingEntity`.

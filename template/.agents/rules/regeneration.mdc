@@ -1,0 +1,22 @@
+---
+description: What JHipster owns, and how to regenerate without losing work
+alwaysApply: true
+---
+
+# Regenerating with JHipster
+
+`app.jdl` describes the data model. `npx jhipster jdl app.jdl --force --skip-git`
+rewrites the generated code from it. **It overwrites hand edits without asking.**
+
+| Files | Rule |
+|---|---|
+| `domain/`, `service/dto/`, `.jhipster/`, generated tests | Change through `app.jdl` only |
+| `service/*Service`, `web/rest/*Resource`, mappers, repositories | Prefer a new class. If you must edit one, add it to `.yo-resolve` in the same commit |
+| Everything already in `.yo-resolve` (`pom.xml`, yml files, `SecurityConfiguration`, …) | Edit freely; regenerating skips them |
+| Classes you created | Never touched |
+
+`.yo-resolve` lines look like `path/to/File.java skip`. A skipped file no longer
+receives new fields, so apply those by hand.
+
+Always regenerate from a clean git tree, then read the whole `git diff`. If a
+hand edit disappeared, restore it with git and add the file to `.yo-resolve`.

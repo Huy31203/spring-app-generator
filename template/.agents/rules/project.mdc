@@ -1,0 +1,23 @@
+---
+description: How to work in this project and what never to do unasked
+alwaysApply: true
+---
+
+# Working in this project
+
+1. Read the neighbouring code before changing a pattern.
+2. Make the smallest change that solves the task. No drive-by refactors.
+3. Entity or field change: use the **add-entity** skill. Never start by editing Java.
+4. New behaviour goes in new classes, not inside generated ones.
+5. After Java edits, run the smallest relevant test. Before finishing, run
+   `./mvnw verify`; it includes the architecture test and needs Docker.
+6. Report what you ran and what failed. Do not skip or weaken a test to get green.
+
+## Never without being asked
+
+- Commit secrets or a `.env` file
+- Edit a Liquibase changelog that is already committed
+- Open an endpoint to anonymous users, or relax `SecurityConfiguration`
+- Replace OAuth2/OIDC with hand-written JWT or password code
+- Add a framework, a second cache client or a second migration tool
+- Upgrade JHipster or Spring Boot

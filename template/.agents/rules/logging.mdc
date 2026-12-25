@@ -1,0 +1,27 @@
+---
+description: Log levels and what never to log
+globs: **/*.java
+alwaysApply: false
+---
+
+# Logging
+
+Use SLF4J the way the generated classes do:
+`private static final Logger LOG = LoggerFactory.getLogger(OrderService.class);`
+
+| Level | Use for |
+|---|---|
+| `debug` | Requests and reads |
+| `info` | Business milestones: order paid, import finished |
+| `warn` | Something failed but the flow continues |
+| `error` | Someone needs to look |
+
+Pass values as parameters: `LOG.info("Order {} paid", id)`.
+
+In dev, `LoggingAspect` already logs entry and exit of services, repositories and
+controllers, so do not add your own.
+
+## Never log
+
+Passwords, tokens, `Authorization` headers, cookies, client secrets, or whole
+request bodies that may contain them. Log ids instead of personal data.
